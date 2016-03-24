@@ -1,0 +1,154 @@
+
+* Local configurations on Linux
+** ubuntu 10.15
+last modified: =2016-04-15 11:49=
+modified by: David Berke
+
+** Git based mechanisms
+
+*** How to configurate from remote branch on GIT
+| step |           command           |                  description                   |
+|------|-----------------------------|------------------------------------------------|
+|   1. | =cd ~/arbitraryfolder=      | Navigate into a prospective working folder     |
+|   2. | =git clone givengiturl.git= | Cloning the actual state of a given repository |
+|   3. | =git pull=                  | Makes your local branch up-to-date             |
+comments:
+  - =git clone= download an entire folder from a remote REPOsitory
+  - not use again nd again =git clone= to update your local repository, use git pull
+
+
+*** How to push into a remote branch on Git
+| step |                   command                   |                  description                   |
+|------|---------------------------------------------|------------------------------------------------|
+| 1.   | =cd ~/workingfolder/=                       | Navigate into current working folder           |
+| 2.   | =git status=                                | Check git state: branch & differeces           |
+| 3.   | =git add ~/.../changedfile/= or =git add .= | Changed file addiction to INDEX                |
+| 4.   | =git status=                                | Check effect of addiction                      |
+| 5.   | =git commit -m +Text of my commit+=         | Commit &  relevant comment                     |
+| 6.   | =git fetch=                                 | Local REPO update from remote branch           |
+| 7a.  | =git rebase localbranch/remotebranch=       | REBASE operation to manage collisions          |
+| 7b.  | <optional>                                  | Do nothing                                     |
+| 8.   | =git push localbranch remotebranch=         | Push newer version of your work to remote REPO |
+| 9.   | =git status=                                | Check git state after push                     |
+comments:
+  - from 7a. and 7b. you must choose olny one
+  - 7a. is unnecessary if your branch is up to date
+  - =git status= is an information command to track your operations
+  - REPO := repository
+
+*** How to create a new remote branch from an exist
+| step |             command              |                           description                            |
+|------|----------------------------------|------------------------------------------------------------------|
+|   1. | =cd ~/workingfolder/=            | Navigate into current working folder                             |
+|   2. | =git status=                     | Check your actual branch                                         |
+|   3. | =git checkout givenremotebranch= | <OPTIONAL> Switch a given branch                                 |
+|   4. | =git pull=                       | Makes your local branch up-to-date from the actual remote branch |
+|   5. | =git checkout -b newbranch=      | Create a local branch from your actual                           |
+|   6. | =git push remotename newbranch=  | Push your new branch into the remote REPO                        |
+|   7. | =git status=                     | Check the effect of your operation                               |
+
+*** How to use stash
+| step |        command        |               description                |
+|------|-----------------------|------------------------------------------|
+| 1.   | =cd ~/workingfolder/= | Navigate into actual working folder      |
+| 2.   | =git status=          | Check your current branch                |
+| -    | <<Working...>>        | Modify something (A)                     |
+| 3.   | =gitt add .=          | Moved modifications into INDEX (A)       |
+| 4.   | =git stash=           | Stash your modifications (A)             |
+| 5.   | <<Working on git>>    | Modify, commit, push other elements (B)  |
+| 6.   | =git stash apply=     | Return your original work into INDEX (A) |
+
+*** Commit manipulation I.
+**** Revert file changes before add
+| step |            command             |               description               |
+|------|--------------------------------|-----------------------------------------|
+|   1. | =git status=                   | Current branch checking                 |
+|   2. | =git checkout <modified_file>= | Revert the changes from the last commit |
+|   3. | =git status=                   | Current branch checking                 |
+
+*** Commit manipulation II.
+**** Reset file changes in staged state, before commit
+| step |            command             |              description               |
+|------|--------------------------------|----------------------------------------|
+|   1. | =git status=                   | Current branch checking                |
+|   2. | <<Working>>                    | Modify something                       |
+|   3. | =git add revertingFile=        | Moved modifications: Unstage --> INDEX |
+|   4. | =git reset HEAD revertingFile= | Moved modifications: Unstage <-- INDEX |
+|   5. | =git checkout <modified_file>= | Revert changes from the last commit    |
+|   6. | =git status=                   | Current branch checking                |
+
+*** Commit manipulation III.
+**** Revert file changes after commit, before push
+| step |                   command                    |                  description                   |
+|------|----------------------------------------------|------------------------------------------------|
+|   1. | =git status=                                 | Current branch checking                        |
+|   2. | =git add .=                                  | Unstage --> INDEX                              |
+|   3. | =git commit -m +Commit text+=                | INDEX --> Commit                               |
+|   4. | =git revert HEAD=                            | Revert the HEAD commit                         |
+|   5. | =git hist=                                   | Reach commit log history                       |
+|   6. | =git tag R1.0=                               | Mark the latest commit                         |
+|   7. | =git reset --hard <#(revert-2) commit_hash>= | Reset process based on commit history          |
+|   8. | =git hist --all=                             | Reach commit log history (repo + local branch) |
+|   9. | =git tag -d R1.0=                            | Delete tagged commit from REPO                 |
+|  10. | =git hist --all=                             | Check all commits without commit with R1.0     |
+comments:
+- =hist =log --pretty=format:%h %ad | %s%d [%an] --graph --date=short=
+- R1.0: restoration
+- After =reset hard= the given commit is still in REPO but not in master branch
+
+*** Commit manipulation IV.
+**** Commit squashing (after multiple commit, before / after push)
+| step |                command                |                   description                    |
+|------|---------------------------------------|--------------------------------------------------|
+|   1. | =git hist=                            | Reach commit log history                         |
+|   2. | =git rebase --interactive HEAD~#NoCB= | Start rebase mechanism from a given commit point |
+|   3. | <Edit git-rebase-todo>                | Squash (s) param setting                         |
+|   4. | <Edit COMMIT_EDITMSG>                 | Overwrite, modify of remove commit msg-s         |
+|   5. | =git hist=                            | Look squahed commits                             |
+|   6. | =git push --force origin HEAD=        | Push changes to remote REPO                      |
+comments:
+- =hist =log --pretty=format:%h %ad | %s%d [%an] --graph --date=short=
+- NoCB := Numbor of Commits Back
+- url: http://blog.ona.io/general/2016/02/02/squashing-with-git-interactive-rebase.html
+
+*** Commit manipulation V.
+**** Amending non pushed commit (modify commit msg)
+| step |                   command                    |       description       |
+|------|----------------------------------------------|-------------------------|
+|   1. | =git status=                                 | Current branch checking |
+|   2. | =git add given_file=                         | Unstage --> INDEX       |
+|   3. | =git hist=                                   | Check old commits       |
+|   4. | =git commit -m +CommitText+=                 | INDEX --> Commit        |
+|   5. | =git hist=                                   | Check new commit        |
+|   6. | =git add given_file=                         | Unstage --> INDEX again |
+|   7. | =git commit --amend -m +ModifiedCommitText+= | Amend previous commit   |
+|   8. | =git hist=                                   | Check amend commit      |
+comments:
+- The old commit has been ovverriden by the amended commit
+
+** Local configurations
+*** DB rebuild
+| step |                                                                  command                                                                   |            description             |
+|------|--------------------------------------------------------------------------------------------------------------------------------------------|------------------------------------|
+|  1.1 | =cd ~/.../cargo/database/dev=                                                                                                              | Navigate into the project folder   |
+|  1.2 | =./reset.sh=                                                                                                                               | DB reset                           |
+|  2.1 | =cd ~/.../mod_config=                                                                                                                      | Navigate into configuration module |
+|  2.2 | #DB_HOST=localhost DB_PORT=... DB_DATABASE=... DB_USER=... DB_PASSWORD=... PORT=... WATCH_DIR=... lein run=# | Run configuration module           |
+|  3.1 | =~/.../codetables/.../=                                                                                                                    | Navigate into codetable folder     |
+|  3.2 | =touch *=                                                                                                                                  | Table insertion and load           |
+comments:
+  - step pair (3.1 + 3.2): is useable for DB update if and only if there is at least one dropped local DB table
+
+*** Project update
+| step |           command           |                             description                              |
+|------|-----------------------------|----------------------------------------------------------------------|
+|   1. | =cd ~/.../cargo=            | Navigate into =cargo= project                                        |
+|   2. | =git status=                | Git state checking                                                   |
+|   3. | =git checkout remotebranch= | <OPTIONAL> Switch between remote braches                             |
+|   4. | =git pull=                  | Update if state is not up-to-date                                    |
+|   5. | =git status=                | Git state checking                                                   |
+|  6.1 | =cd ~/.../commons=          | Navigate into =commons= folder                                       |
+|  6.2 | =mvn clean install=         | <OPTIONAL> Rebuilt =commons= module if its elements has been changed |
+comments:
+  - via =git checkout= you can manage different branches at the same time
+  - every time when switch branch, you need to pull again
