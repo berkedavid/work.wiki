@@ -1,0 +1,162 @@
+* How to install Git to Linux (Ubuntu)
+1. Install github on your system
+2. Add your personal pareameters
+  2.1 git config --global user.name "<your_name>"
+  2.2 git config --global user.email "<your_valid_email_address>"
+3. Generate ssh pub key pair
+  3.1 ssh -keygen -t rsa -b 4096 -C "<your_valid_email_address>"
+  3.2 [Press enter]
+  3.3 [Press enter | Add a pwd]
+  3.4 [press enter | Repeat your pwd]
+4. Upload your ssh pub. key into GitHub
+  4.1 cat ~/.ssh/id_rsa.pub (only pub key)
+  4.2 cut the whole key value:
+"""
+ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAACAQCvozc781/TFHP+qe7kUkLazOl2npAq1Nbtdb/vgLQJLSCPV41/
+NqM7TzSzeSmeRNMw2rMZTe2mwMiusEFNWPRr7yova5TkotsgRaf/crnwlTIjuzWU08LJT1SUJ+UjY1TRDTU7KYM7
+b0rQnXo7/kR5EHCWDLu7sZxq5VB51N68db+u9BkAFvgBGkrY8ETAgRiCPSGR7s4L8gkMw6T92WYJOHx+8vX/s8Bb
+...
+...
+...
+cD30IgNY0yZCc1rKrbj6EQw1oaexjLdVPU6kf5TNobeGIdz6VutOpKyoDkiclxMd05rMniXr4JeFpXW+guYXsx+W
+baWPjkrKGA5yC75FktDsb5j5yWhw0dM9cgJC9oOF9c0/q3BIr7RBK+KF4PF6cepsxHyWDAnKS/KmNM79lXdpTOEz
+V5uFRmRc7g4JOtZrSQ== <your_valid_email_address>
+"""
+  4.3 GitHub GUI --> Own profile --> Settings --> SSH keys --> New SSH key
+    4.3.1 Fill the "Title" field (it will be the name of the ssh key)
+    4.3.2 Fill the "Key" field (copy/paste your pub. key)
+    4.3.4 Click "Add SSH key" button
+    4.3.5 <<OPCIONAL>>: check your e-mail: "A new public key was added..."
+5. FINISH
+
+* Git mechanisms
+last modified: =2016-04-15 12:14=
+modified by: David Berke
+
+** How to configurate from remote branch on GIT
+| step |           command           |                  description                   |
+|------|-----------------------------|------------------------------------------------|
+|   1. | =cd ~/arbitraryfolder=      | Navigate into a prospective working folder     |
+|   2. | =git clone givengiturl.git= | Cloning the actual state of a given repository |
+|   3. | =git pull=                  | Makes your local branch up-to-date             |
+comments:
+  - =git clone= download an entire folder from a remote REPOsitory
+  - not use again nd again =git clone= to update your local repository, use git pull
+
+
+** How to push into a remote branch on Git
+| step |                   command                   |                  description                   |
+|------|---------------------------------------------|------------------------------------------------|
+| 1.   | =cd ~/workingfolder/=                       | Navigate into current working folder           |
+| 2.   | =git status=                                | Check git state: branch & differeces           |
+| 3.   | =git add ~/.../changedfile/= or =git add .= | Changed file addiction to INDEX                |
+| 4.   | =git status=                                | Check effect of addiction                      |
+| 5.   | =git commit -m +Text of my commit+=         | Commit &  relevant comment                     |
+| 6.   | =git fetch=                                 | Local REPO update from remote branch           |
+| 7a.  | =git rebase localbranch/remotebranch=       | REBASE operation to manage collisions          |
+| 7b.  | <optional>                                  | Do nothing                                     |
+| 8.   | =git push localbranch remotebranch=         | Push newer version of your work to remote REPO |
+| 9.   | =git status=                                | Check git state after push                     |
+comments:
+  - from 7a. and 7b. you must choose olny one
+  - 7a. is unnecessary if your branch is up to date
+  - =git status= is an information command to track your operations
+  - REPO := repository
+
+** How to create a new remote branch from an exist
+| step |             command              |                           description                            |
+|------|----------------------------------|------------------------------------------------------------------|
+|   1. | =cd ~/workingfolder/=            | Navigate into current working folder                             |
+|   2. | =git status=                     | Check your actual branch                                         |
+|   3. | =git checkout givenremotebranch= | <OPTIONAL> Switch a given branch                                 |
+|   4. | =git pull=                       | Makes your local branch up-to-date from the actual remote branch |
+|   5. | =git checkout -b newbranch=      | Create a local branch from your actual                           |
+|   6. | =git push remotename newbranch=  | Push your new branch into the remote REPO                        |
+|   7. | =git status=                     | Check the effect of your operation                               |
+
+** How to use stash
+| step |        command        |               description                |
+|------|-----------------------|------------------------------------------|
+| 1.   | =cd ~/workingfolder/= | Navigate into actual working folder      |
+| 2.   | =git status=          | Check your current branch                |
+| -    | <<Working...>>        | Modify something (A)                     |
+| 3.   | =gitt add .=          | Moved modifications into INDEX (A)       |
+| 4.   | =git stash=           | Stash your modifications (A)             |
+| 5.   | <<Working on git>>    | Modify, commit, push other elements (B)  |
+| 6.   | =git stash apply=     | Return your original work into INDEX (A) |
+
+** Commit manipulation I.
+*** Revert file changes before add
+| step |            command             |               description               |
+|------|--------------------------------|-----------------------------------------|
+|   1. | =git status=                   | Current branch checking                 |
+|   2. | =git checkout <modified_file>= | Revert the changes from the last commit |
+|   3. | =git status=                   | Current branch checking                 |
+
+** Commit manipulation II.
+*** Reset file changes in staged state, before commit
+| step |            command             |              description               |
+|------|--------------------------------|----------------------------------------|
+|   1. | =git status=                   | Current branch checking                |
+|   2. | <<Working>>                    | Modify something                       |
+|   3. | =git add revertingFile=        | Moved modifications: Unstage --> INDEX |
+|   4. | =git reset HEAD revertingFile= | Moved modifications: Unstage <-- INDEX |
+|   5. | =git checkout <modified_file>= | Revert changes from the last commit    |
+|   6. | =git status=                   | Current branch checking                |
+
+** Commit manipulation III.
+*** Revert file changes after commit, before push
+| step |                   command                    |                  description                   |
+|------|----------------------------------------------|------------------------------------------------|
+|   1. | =git status=                                 | Current branch checking                        |
+|   2. | =git add .=                                  | Unstage --> INDEX                              |
+|   3. | =git commit -m +Commit text+=                | INDEX --> Commit                               |
+|   4. | =git revert HEAD=                            | Revert the HEAD commit                         |
+|   5. | =git hist=                                   | Reach commit log history                       |
+|   6. | =git tag R1.0=                               | Mark the latest commit                         |
+|   7. | =git reset --hard <#(revert-2) commit_hash>= | Reset process based on commit history          |
+|   8. | =git hist --all=                             | Reach commit log history (repo + local branch) |
+|   9. | =git tag -d R1.0=                            | Delete tagged commit from REPO                 |
+|  10. | =git hist --all=                             | Check all commits without commit with R1.0     |
+comments:
+- =hist =log --pretty=format:%h %ad | %s%d [%an] --graph --date=short=
+- R1.0: restoration
+- After =reset hard= the given commit is still in REPO but not in master branch
+
+** Commit manipulation IV.
+*** Commit squashing (after multiple commit, before / after push)
+| step |                command                |                   description                    |
+|------|---------------------------------------|--------------------------------------------------|
+|   1. | =git hist=                            | Reach commit log history                         |
+|   2. | =git rebase --interactive HEAD~#NoCB= | Start rebase mechanism from a given commit point |
+|   3. | <Edit git-rebase-todo>                | Squash (s) param setting                         |
+|   4. | <Edit COMMIT_EDITMSG>                 | Overwrite, modify of remove commit msg-s         |
+|   5. | =git hist=                            | Look squahed commits                             |
+|   6. | =git push --force origin HEAD=        | Push changes to remote REPO                      |
+comments:
+- =hist =log --pretty=format:%h %ad | %s%d [%an] --graph --date=short=
+- NoCB := Numbor of Commits Back
+- url: http://blog.ona.io/general/2016/02/02/squashing-with-git-interactive-rebase.html
+
+** Commit manipulation V.
+*** Amending non pushed commit (modify commit msg)
+| step |                   command                    |       description       |
+|------|----------------------------------------------|-------------------------|
+|   1. | =git status=                                 | Current branch checking |
+|   2. | =git add given_file=                         | Unstage --> INDEX       |
+|   3. | =git hist=                                   | Check old commits       |
+|   4. | =git commit -m +CommitText+=                 | INDEX --> Commit        |
+|   5. | =git hist=                                   | Check new commit        |
+|   6. | =git add given_file=                         | Unstage --> INDEX again |
+|   7. | =git commit --amend -m +ModifiedCommitText+= | Amend previous commit   |
+|   8. | =git hist=                                   | Check amend commit      |
+comments:
+- The old commit has been ovverriden by the amended commit
+
+** Useful url-s
+| #  |                                       url                                        |     type    |  level   |
+|----|----------------------------------------------------------------------------------|-------------|----------|
+| 1. | http://www.tutorialspoint.com//git/index.htm                                     | descriptive | basis    |
+| 2. | https://www.codeschool.com/courses/git-real                                      | interactive, practice-oriented | basis    |
+| 3. | http://blog.ona.io/general/2016/02/02/squashing-with-git-interactive-rebase.html | descriptive | moderate |
+| 4. | http://gitimmersion.com/                                                         | practical   | basis    |
