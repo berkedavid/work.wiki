@@ -10,18 +10,7 @@
   - 3.4 [press enter | Repeat your pwd]
 - 4. Upload your ssh pub. key into GitHub
   - 4.1 cat ~/.ssh/id_rsa.pub (only pub key)
-  - 4.2 cut the whole key value:
-"""
-ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAACAQCvozc781/TFHP+qe7kUkLazOl2npAq1Nbtdb/vgLQJLSCPV41/
-NqM7TzSzeSmeRNMw2rMZTe2mwMiusEFNWPRr7yova5TkotsgRaf/crnwlTIjuzWU08LJT1SUJ+UjY1TRDTU7KYM7
-b0rQnXo7/kR5EHCWDLu7sZxq5VB51N68db+u9BkAFvgBGkrY8ETAgRiCPSGR7s4L8gkMw6T92WYJOHx+8vX/s8Bb
-...
-...
-...
-cD30IgNY0yZCc1rKrbj6EQw1oaexjLdVPU6kf5TNobeGIdz6VutOpKyoDkiclxMd05rMniXr4JeFpXW+guYXsx+W
-baWPjkrKGA5yC75FktDsb5j5yWhw0dM9cgJC9oOF9c0/q3BIr7RBK+KF4PF6cepsxHyWDAnKS/KmNM79lXdpTOEz
-V5uFRmRc7g4JOtZrSQ== <your_valid_email_address>
-"""
+  - 4.2 cut the whole key value: """ssh-rsa AAAAB3NzaC....OtZrSQ== <your_valid_email_address>"""
   - 4.3 GitHub GUI --> Own profile --> Settings --> SSH keys --> New SSH key
     - 4.3.1 Fill the "Title" field (it will be the name of the ssh key)
     - 4.3.2 Fill the "Key" field (copy/paste your pub. key)
@@ -152,12 +141,12 @@ comments:
 - The old commit has been ovverriden by the amended commit
 
 ** Useful url-s
-| #  |                                       url                                        |     type    |  level   |
-|----|----------------------------------------------------------------------------------|-------------|----------|
-| 1. | http://www.tutorialspoint.com//git/index.htm                                     | descriptive | basis    |
-| 2. | https://www.codeschool.com/courses/git-real                                      | interactive, practice-oriented | basis    |
-| 3. | http://blog.ona.io/general/2016/02/02/squashing-with-git-interactive-rebase.html | descriptive | moderate |
-| 4. | http://gitimmersion.com/                                                         | practical   | basis    |
+| #  |                                           reference                                            |              type              |  level   |
+|----|------------------------------------------------------------------------------------------------|--------------------------------|----------|
+| 1. | [[http://www.tutorialspoint.com//git/index.htm][Tutorialspoint]]                               | descriptive                    | basis    |
+| 2. | [[https://www.codeschool.com/courses/git-real][Codeschool]]                                    | interactive, practice-oriented | basis    |
+| 3. | [[http://blog.ona.io/general/2016/02/02/squashing-with-git-interactive-rebase.html][Squasing]] | descriptive                    | moderate |
+| 4. | [[http://gitimmersion.com/][Git Immersion]]                                                    | practical                      | basis    |
 
-last modified: =2016-04-15 12:56=
+last modified: =2016-04-15 13:38=
 modified by: David Berke
