@@ -140,6 +140,27 @@ comments:
 comments:
 - The old commit has been ovverriden by the amended commit
 
+** Branch merging after squashing commints
+|  step  |               command               |                    description                    |
+|--------|-------------------------------------|---------------------------------------------------|
+| I/1.   | =git checkout mySubbranch=          | Navigate to working branch                        |
+| I/2.   | =git rebase --interactive HEAD~...= | Commit squasing                                   |
+| I/3.   | =git rebase myMainbranch=           | Starting rebase mySubbranch onto myMainbranch     |
+| I/4    | << CONFLICT >>                      | Conflict management                               |
+| I/5    | =git rebase --continue=             | Finishing rebase                                  |
+|--------|-------------------------------------|---------------------------------------------------|
+| II/1.  | =git checkout myMainbranch=         | Navigate to main branch                           |
+| II/2.  | =git merge mySubbranch=             | Megre mySubbranch into the current (myMainbranch) |
+| II/3.  | =git fetch=                         | Check the myMainbranch that is upo-to-date        |
+| II/4.  | =rebase origin/myMainbranch=        | Rebase origin, to prevail modifications           |
+| II/5.  | =git push origin myMainbranch=      | Push to remote REPO                               |
+|--------|-------------------------------------|---------------------------------------------------|
+| III/1. | =git branch -D mySubbranch=         | Delete LOCAL sub-branch, it is no longer needed   |
+| III/2. | =git push : mySubbranch=            | Delete REMOTE sub-branch                          |
+comments:
+- (I/3.): If there is nor any CONFLICT after #I/3., conflict management process (#I/4. & #I/5.) is not necessary.
+- (II/3.): If somnebody modify the myMainbranch during this merging / squasing process, we cannot push clearly, because conflict-free state between the merged local branch (myMainbranch) and the remote one (origin/myMainbranch) is not guaranteed. For this reason we must run #II/4.
+
 ** Useful url-s
 | #  |                                           reference                                            |              type              |  level   |
 |----|------------------------------------------------------------------------------------------------|--------------------------------|----------|
