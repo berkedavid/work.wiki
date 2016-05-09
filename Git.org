@@ -34,21 +34,23 @@ comments:
 ** How to push into a remote branch on Git
 | step |                   command                   |                  description                   |
 |------|---------------------------------------------|------------------------------------------------|
-| 1.   | =cd ~/workingfolder/=                       | Navigate into current working folder           |
-| 2.   | =git status=                                | Check git state: branch & differeces           |
-| 3.   | =git add ~/.../changedfile/= or =git add .= | Changed file addiction to INDEX                |
-| 4.   | =git status=                                | Check effect of addiction                      |
-| 5.   | =git commit -m +Text of my commit+=         | Commit &  relevant comment                     |
-| 6.   | =git fetch=                                 | Local REPO update from remote branch           |
-| 7a.  | =git rebase localbranch/remotebranch=       | REBASE operation to manage collisions          |
-| 7b.  | <optional>                                  | Do nothing                                     |
-| 8.   | =git push localbranch remotebranch=         | Push newer version of your work to remote REPO |
-| 9.   | =git status=                                | Check git state after push                     |
+|   1. | =cd ~/workingfolder/=                       | Navigate into current working folder           |
+|   2. | =git status=                                | Check git state: branch & differeces           |
+|   3. | =git add ~/.../changedfile/= or =git add .= | Changed file addiction to INDEX                |
+|   4. | =git status=                                | Check effect of addiction                      |
+|   5. | =git commit -m +Text of my commit+=         | Commit &  relevant comment                     |
+|  6.1 | =git fetch=                                 | Local REPO update from remote branch           |
+|  6.2 | =git rebase localbranch/remotebranch=       | REBASE operation to manage collisions          |
+|   7. | =git pull=                                  | Pull chenges from remote to local branch       |
+|   8. | =git push localbranch remotebranch=         | Push newer version of your work to remote REPO |
+|   9. | =git status=                                | Check git state after push                     |
 comments:
-  - from 7a. and 7b. you must choose olny one
-  - 7a. is unnecessary if your branch is up to date
+  - from 6. and 7. you must choose olny one
+  - 6.2 is unnecessary if your branch is up to date
   - =git status= is an information command to track your operations
   - REPO := repository
+  - =git fetch= is tricky, beacause this operation can show new commits from ALL TRACKING REMOTE BRANCHES, not only your origin/remote.
+  - =git pull= is "download" changes from ONLY YOUR ORIGIN/REMOTE.
 
 ** How to create a new remote branch from an exist
 | step |             command              |                           description                            |
