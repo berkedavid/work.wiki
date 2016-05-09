@@ -138,7 +138,7 @@ comments:
 |   7. | =git commit --amend -m +ModifiedCommitText+= | Amend previous commit   |
 |   8. | =git hist=                                   | Check amend commit      |
 comments:
-- The old commit has been ovverriden by the amended commit
+- The old commit has been overridden by the amended commit
 
 ** Branch merging after squashing commints
 |  step  |               command               |                    description                    |
@@ -161,6 +161,21 @@ comments:
 - (I/3.): If there is nor any CONFLICT after #I/3., conflict management process (#I/4. & #I/5.) is not necessary.
 - (II/3.): If somnebody modify the myMainbranch during this merging / squasing process, we cannot push clearly, because conflict-free state between the merged local branch (myMainbranch) and the remote one (origin/myMainbranch) is not guaranteed. For this reason we must run #II/4.
 
+** How to use cherry-pick to enforce a given commit into another branch
+| step |              command               |            description             |
+|------|------------------------------------|------------------------------------|
+|   1. | =git status=                       | Current branch is: =branch_01=     |
+|   2. | =git add .=                        | Add chenges into INDEX             |
+|   3. | =git commit -m "My commit text"=   | Commit into branch_01              |
+|   4. | =git push origin remote_branch_01= | Push changes                       |
+|   5. | =git checkout branch_02=           | Current branch is: =branch_02=     |
+|   6. | =git cherry-pick 0123ef=           | Create a "copy" commit from 0123ef |
+|   7. | =git push origin remote_branch_0   | Push changes                       |
+comments:
+- (3.): The hash value of the given commit is "0123ef".
+- After these steps, the original commit is enforced on two different local branches and pushed into two different remote ones, without implementing the same code twice or multiple times.
+- This operation can be done even on multiple branches.
+
 ** Useful url-s
 | #  |                                           reference                                            |              type              |  level   |
 |----|------------------------------------------------------------------------------------------------|--------------------------------|----------|
@@ -169,5 +184,5 @@ comments:
 | 3. | [[http://blog.ona.io/general/2016/02/02/squashing-with-git-interactive-rebase.html][Squasing]] | descriptive                    | moderate |
 | 4. | [[http://gitimmersion.com/][Git Immersion]]                                                    | practical                      | basis    |
 
-last modified: =2016-04-15 13:38=
+last modified: 2016-05-09 12:36
 modified by: David Berke
