@@ -172,7 +172,7 @@ comments:
 |   4. | =git push origin remote_branch_01= | Push changes                       |
 |   5. | =git checkout branch_02=           | Current branch is: =branch_02=     |
 |   6. | =git cherry-pick 0123ef=           | Create a "copy" commit from 0123ef |
-|   7. | =git push origin remote_branch_0   | Push changes                       |
+|   7. | =git push origin remote_branch_0=  | Push changes                       |
 comments:
 - (3.): The hash value of the given commit is "0123ef".
 - After these steps, the original commit is enforced on two different local branches and pushed into two different remote ones, without implementing the same code twice or multiple times.
@@ -186,5 +186,5 @@ comments:
 | 3. | [[http://blog.ona.io/general/2016/02/02/squashing-with-git-interactive-rebase.html][Squasing]] | descriptive                    | moderate |
 | 4. | [[http://gitimmersion.com/][Git Immersion]]                                                    | practical                      | basis    |
 
-last modified: 2016-05-09 12:36
+last modified: 2016-05-09 12:53
 modified by: David Berke
