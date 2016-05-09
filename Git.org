@@ -38,7 +38,7 @@ comments:
 |   2. | =git status=                                | Check git state: branch & differeces           |
 |   3. | =git add ~/.../changedfile/= or =git add .= | Changed file addiction to INDEX                |
 |   4. | =git status=                                | Check effect of addiction                      |
-|   5. | =git commit -m +Text of my commit+ =        | Commit &  relevant comment                     |
+|   5. | =git commit -m +Text of my commit+=         | Commit &  relevant comment                     |
 |  6.1 | =git fetch=                                 | Local REPO update from remote branch           |
 |  6.2 | =git rebase localbranch/remotebranch=       | REBASE operation to manage collisions          |
 |   7. | =git pull=                                  | Pull chenges from remote to local branch       |
