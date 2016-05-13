@@ -21,48 +21,50 @@
 * Git mechanisms
 
 ** How to configurate from remote branch on GIT
-| step |           command           |                  description                   |
-|------|-----------------------------|------------------------------------------------|
-|   1. | =cd ~/arbitraryfolder=      | Navigate into a prospective working folder     |
-|   2. | =git clone givengiturl.git= | Cloning the actual state of a given repository |
-|   3. | =git pull=                  | Makes your local branch up-to-date             |
+| step |           command           |                    description                     |
+|------|-----------------------------|----------------------------------------------------|
+|   1. | =cd ~/arbitraryfolder=      | Navigate into a prospective working folder         |
+|   2. | =git clone givengiturl.git= | Cloning the actual state of a given repository     |
+|  3.1 | =git fetch=                 | Show differences remote branches and local branch. |
+|  3.2 | =git rebase br_curr br_rem= | Apply rebase for updating.                         |
 comments:
   - =git clone= download an entire folder from a remote REPOsitory
-  - not use again nd again =git clone= to update your local repository, use git pull
+  - not use again nd again =git clone= to update your local repository, use =git fetch= & =git rebase=
 
 
 ** How to push into a remote branch on Git
-| step |                   command                   |                  description                   |
-|------|---------------------------------------------|------------------------------------------------|
-|   1. | =cd ~/workingfolder/=                       | Navigate into current working folder           |
-|   2. | =git status=                                | Check git state: branch & differeces           |
-|   3. | =git add ~/.../changedfile/= or =git add .= | Changed file addiction to INDEX                |
-|   4. | =git status=                                | Check effect of addiction                      |
-|   5. | =git commit -m +Text of my commit+=         | Commit &  relevant comment                     |
-|  6.1 | =git fetch=                                 | Local REPO update from remote branch           |
-|  6.2 | =git rebase localbranch/remotebranch=       | REBASE operation to manage collisions          |
-|   7. | =git pull=                                  | Pull chenges from remote to local branch       |
-|   8. | =git push localbranch remotebranch=         | Push newer version of your work to remote REPO |
-|   9. | =git status=                                | Check git state after push                     |
+| step |                   command                   |                    description                     |
+|------|---------------------------------------------|----------------------------------------------------|
+|   1. | =cd ~/workingfolder/=                       | Navigate into current working folder               |
+|   2. | =git status=                                | Check git state: branch & differeces               |
+|   3. | =git add ~/.../changedfile/= or =git add .= | Changed file addiction to INDEX                    |
+|   4. | =git status=                                | Check effect of addiction                          |
+|   5. | =git commit -m +Text of my commit+=         | Commit &  relevant comment                         |
+|  6.1 | =git fetch=                                 | Show differences remote branches and local branch. |
+|  6.2 | =git rebase localbranch/remotebranch=       | Apply rebase operation for updating.               |
+|   7. | =git pull=                                  | Pull chenges from remote to local branch           |
+|   8. | =git push localbranch remotebranch=         | Push newer version of your work to remote REPO     |
+|   9. | =git status=                                | Check git state after push                         |
 comments:
   - from 6. and 7. you must choose olny one
   - 6.2 is unnecessary if your branch is up to date
   - =git status= is an information command to track your operations
   - REPO := repository
   - =git fetch= is tricky, beacause this operation can show new commits from ALL TRACKING REMOTE BRANCHES, not only your origin/remote.
-  - =git pull= is "download" changes from ONLY YOUR ORIGIN/REMOTE.
+  - =git pull= is istant "download" and overwrite changes from ONLY YOUR ORIGIN/REMOTE. Carefully!!
   - + + := " "
 
 ** How to create a new remote branch from an exist
-| step |             command              |                           description                            |
-|------|----------------------------------|------------------------------------------------------------------|
-|   1. | =cd ~/workingfolder/=            | Navigate into current working folder                             |
-|   2. | =git status=                     | Check your actual branch                                         |
-|   3. | =git checkout givenremotebranch= | <OPTIONAL> Switch a given branch                                 |
-|   4. | =git pull=                       | Makes your local branch up-to-date from the actual remote branch |
-|   5. | =git checkout -b newbranch=      | Create a local branch from your actual                           |
-|   6. | =git push remotename newbranch=  | Push your new branch into the remote REPO                        |
-|   7. | =git status=                     | Check the effect of your operation                               |
+| step |             command              |                    description                     |
+|------|----------------------------------|----------------------------------------------------|
+|   1. | =cd ~/workingfolder/=            | Navigate into current working folder               |
+|   2. | =git status=                     | Check your actual branch                           |
+|   3. | =git checkout givenremotebranch= | <OPTIONAL> Switch a given branch                   |
+|  4.1 | =git fetch=                      | Show differences remote branches and local branch. |
+|  4.2 | =git rebase br1 br2=             | Apply rebase for update.                           |
+|   5. | =git checkout -b newbranch=      | Create a local branch from your actual             |
+|   6. | =git push remotename newbranch=  | Push your new branch into the remote REPO          |
+|   7. | =git status=                     | Check the effect of your operation                 |
 
 ** How to use stash
 | step |        command        |               description                |
@@ -190,5 +192,5 @@ comments:
 | 3. | [[http://blog.ona.io/general/2016/02/02/squashing-with-git-interactive-rebase.html][Squasing]] | descriptive                    | moderate |
 | 4. | [[http://gitimmersion.com/][Git Immersion]]                                                    | practical                      | basis    |
 
-last modified: 2016-05-09 12:59
+last modified: 2016-05-13 11:28
 modified by: David Berke
