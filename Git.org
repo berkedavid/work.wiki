@@ -1,4 +1,4 @@
-* How to install Git to Linux (Ubuntu)
+* I. How to install Git to Linux (Ubuntu)
 - 1. Install github on your system
 - 2. Add your personal pareameters
   - 2.1 git config --global user.name "<your_name>"
@@ -18,9 +18,9 @@
     - 4.3.4 <<OPCIONAL>>: check your e-mail: "A new public key was added..."
 - 5. FINISH
 
-* Git mechanisms
+* II. Git mechanisms
 
-** How to configurate from remote branch on GIT
+** 1. How to configurate from remote branch on GIT
 | step |           command           |                    description                     |
 |------|-----------------------------|----------------------------------------------------|
 |   1. | =cd ~/arbitraryfolder=      | Navigate into a prospective working folder         |
@@ -32,7 +32,7 @@ comments:
   - not use again nd again =git clone= to update your local repository, use =git fetch= & =git rebase=
 
 
-** How to push into a remote branch on Git
+** 2. How to push into a remote branch on Git
 | step |                   command                   |                    description                     |
 |------|---------------------------------------------|----------------------------------------------------|
 |   1. | =cd ~/workingfolder/=                       | Navigate into current working folder               |
@@ -54,7 +54,7 @@ comments:
   - =git pull= is istant "download" and overwrite changes from ONLY YOUR ORIGIN/REMOTE. Carefully!!
   - + + := " "
 
-** How to create a new remote branch from an exist
+** 3. How to create a new remote branch from an exist
 | step |             command              |                    description                     |
 |------|----------------------------------|----------------------------------------------------|
 |   1. | =cd ~/workingfolder/=            | Navigate into current working folder               |
@@ -66,7 +66,7 @@ comments:
 |   6. | =git push remotename newbranch=  | Push your new branch into the remote REPO          |
 |   7. | =git status=                     | Check the effect of your operation                 |
 
-** How to use stash
+** 4. How to use stash
 | step |        command        |               description                |
 |------|-----------------------|------------------------------------------|
 | 1.   | =cd ~/workingfolder/= | Navigate into actual working folder      |
@@ -77,7 +77,7 @@ comments:
 | 5.   | <<Working on git>>    | Modify, commit, push other elements (B)  |
 | 6.   | =git stash apply=     | Return your original work into INDEX (A) |
 
-** Commit manipulation I.
+** 5.1 Commit manipulation I.
 *** Revert file changes before add
 | step |            command             |               description               |
 |------|--------------------------------|-----------------------------------------|
@@ -85,7 +85,7 @@ comments:
 |   2. | =git checkout <modified_file>= | Revert the changes from the last commit |
 |   3. | =git status=                   | Current branch checking                 |
 
-** Commit manipulation II.
+** 5.2 Commit manipulation II.
 *** Reset file changes in staged state, before commit
 | step |            command             |              description               |
 |------|--------------------------------|----------------------------------------|
@@ -96,7 +96,7 @@ comments:
 |   5. | =git checkout <modified_file>= | Revert changes from the last commit    |
 |   6. | =git status=                   | Current branch checking                |
 
-** Commit manipulation III.
+** 5.3 Commit manipulation III.
 *** Revert file changes after commit, before push
 | step |                   command                    |                  description                   |
 |------|----------------------------------------------|------------------------------------------------|
@@ -116,7 +116,7 @@ comments:
 - After =reset hard= the given commit is still in REPO but not in master branch
 - + + := " "
 
-** Commit manipulation IV.
+** 5.4 Commit manipulation IV.
 *** Commit squashing (after multiple commit, before / after push)
 | step |                command                |                   description                    |
 |------|---------------------------------------|--------------------------------------------------|
@@ -131,7 +131,7 @@ comments:
 - NoCB := Numbor of Commits Back
 - url: http://blog.ona.io/general/2016/02/02/squashing-with-git-interactive-rebase.html
 
-** Commit manipulation V.
+** 5.5 Commit manipulation V.
 *** Amending non pushed commit (modify commit msg)
 | step |                   command                    |       description       |
 |------|----------------------------------------------|-------------------------|
@@ -147,7 +147,7 @@ comments:
 - The old commit has been overridden by the amended commit
 - + + := " "
 
-** Branch merging after squashing commints
+** 6. Branch merging after squashing commints
 |  step  |               command               |                    description                    |
 |--------|-------------------------------------|---------------------------------------------------|
 | I/1.   | =git checkout mySubbranch=          | Navigate to working branch                        |
@@ -168,7 +168,7 @@ comments:
 - (I/3.): If there is nor any CONFLICT after #I/3., conflict management process (#I/4. & #I/5.) is not necessary.
 - (II/3.): If somnebody modify the myMainbranch during this merging / squasing process, we cannot push clearly, because conflict-free state between the merged local branch (myMainbranch) and the remote one (origin/myMainbranch) is not guaranteed. For this reason we must run #II/4.
 
-** How to use cherry-pick to enforce a given commit into another branch
+** 7. How to use cherry-pick to enforce a given commit into another branch
 | step |              command               |            description             |
 |------|------------------------------------|------------------------------------|
 |   1. | =git status=                       | Current branch is: =branch_01=     |
@@ -184,7 +184,7 @@ comments:
 - This operation can be done even on multiple branches.
 - + + := " "
 
-** Useful url-s
+* III. Useful url-s
 | #  |                                           reference                                            |              type              |  level   |
 |----|------------------------------------------------------------------------------------------------|--------------------------------|----------|
 | 1. | [[http://www.tutorialspoint.com//git/index.htm][Tutorialspoint]]                               | descriptive                    | basis    |
@@ -192,5 +192,5 @@ comments:
 | 3. | [[http://blog.ona.io/general/2016/02/02/squashing-with-git-interactive-rebase.html][Squasing]] | descriptive                    | moderate |
 | 4. | [[http://gitimmersion.com/][Git Immersion]]                                                    | practical                      | basis    |
 
-last modified: 2016-05-13 11:28
+last modified: 2016-05-23 11:00
 modified by: David Berke
