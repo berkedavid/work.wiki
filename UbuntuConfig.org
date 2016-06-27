@@ -27,3 +27,15 @@ comments:
 comments:
   - via =git checkout= you can manage different branches at the same time
   - every time when switch branch, you need to pull again
+
+** How to free space on /boot
+| step |                           command                           |                 description                  |
+|------|-------------------------------------------------------------|----------------------------------------------|
+|   1. | =df -h=                                                     | Check filesystem current useage [%]          |
+|   2. | =dpkg -l linux-image*=                                      | List installed linux image versions (kernel) |
+|   3. | =uname -r=                                                  | Show currently applied linux image version   |
+|   4. | =sudo apt-get remove linux-image-4.2.0-{32,33,...}-generic= | Remove old images                            |
+|   5. | =sudo apt-get autoremove=                                   | After removing action                        |
+|   6. | =df -h=                                                     | Check again filesystem useage                |
+comments:
+  - Don't have to remove the currently applied kerner!
