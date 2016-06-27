@@ -38,4 +38,4 @@ comments:
 |   5. | =sudo apt-get autoremove=                                   | After removing action                        |
 |   6. | =df -h=                                                     | Check again filesystem useage                |
 comments:
-  - Don't have to remove the currently applied kerner!
+  - Don't have to remove the currently applied kerner version!
