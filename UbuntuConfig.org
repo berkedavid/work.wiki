@@ -1,5 +1,5 @@
 * Specific configurations on Ubuntu 10.15
-last modified: =2016-07-11 12:51=
+last modified: =2016-08-30 10:48=
 modified by: David Berke
 
 ** DB rebuild (new)
@@ -48,3 +48,17 @@ comments:
 |   6. | =df -h=                                                     | Check again filesystem useage                |
 comments:
   - Don't have to remove the currently applied kerner version!
+
+** How to start test environment
+| step |                         command                          |           location           |       description        |
+|------|----------------------------------------------------------|------------------------------|--------------------------|
+|   a. | ./modins glassfish quick-restart --env=... --flavour=... | .../scripts                  | Start application server |
+|   b. | ./elasticsearch                                          | ~/apps/elasticsearch-.../bin | Start elastic            |
+
+** Knowable port numbers
+|      number / URL      |     destination      |
+|------------------------|----------------------|
+| 33048/common/index.jsf | local Glassfish GUI  |
+| 13048/common/index.jsf | remote Glassfush GUI |
+| 9200/_plugin/head/     | local Elastic GUI    |
+| 9300                   | local Elastic ping   |
