@@ -7,7 +7,7 @@ modified by: David Berke
 |------|-----------------------------------------------------|-----------------------------|
 |   1. | =./modins database (reset env flavour)=             | DB reset                    |
 |   2. | =./modins deploy (env flavour module:codetables)=   | csv deploy into apps folder |
-|   3. | =./modins deploy (build env flavour module:config)= | start config                |
+|   3. | =lein run ~/apps/groupama/config/codetables= | start config                |
 |   4. | =app/.../config/codetables/ touch *=                | refresh db from apps        |
 |   5. | -                                                   | refresh DB from Idea        |
 
