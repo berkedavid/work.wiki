@@ -3,13 +3,13 @@ last modified: =2016-08-30 10:48=
 modified by: David Berke
 
 ** DB rebuild (new)
-| step |                       command                       |         description         |
-|------|-----------------------------------------------------|-----------------------------|
-|   1. | =./modins database (reset env flavour)=             | DB reset                    |
-|   2. | =./modins deploy (env flavour module:codetables)=   | csv deploy into apps folder |
-|   3. | =lein run ~/apps/groupama/config/codetables= | start config                |
-|   4. | =app/.../config/codetables/ touch *=                | refresh db from apps        |
-|   5. | -                                                   | refresh DB from Idea        |
+| step |                      command                      |         description         |
+|------|---------------------------------------------------|-----------------------------|
+|   1. | =modins database (reset env flavour)=             | DB reset                    |
+|   2. | =modins glassfish quick-restart (env, flavour)=   | AS restart                  |
+|   3. | =modins deploy (build env flavour module:config)= | start config                |
+|   4. | =app/.../config/codetables/ touch *=              | refresh db from ct's folder |
+|   5. | -                                                 | refresh DB from Idea        |
 
 ** DB rebuild (old)
 | step |                                                                  command                                                                   |            description             |
